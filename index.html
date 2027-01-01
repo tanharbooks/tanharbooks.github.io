@@ -21,6 +21,7 @@ h2{font-size:clamp(30px,4.6vw,52px)}p{margin:.9em 0 0;max-width:34em}img{display
 <style>
 header{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-start;justify-content:center;text-align:center;overflow:hidden;background:#0b0a12}
 header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}header .bt{z-index:2}
+@media(max-width:760px) and (orientation:portrait){header{min-height:min(84svh,720px)}}@media(max-height:500px){header{min-height:520px}}
 header::after{content:"";position:absolute;inset:0;background:linear-gradient(#04070fd9,#04070f80 34%,#04070f00 56%,#04070f00 78%,#120a10)}
 header div{position:relative;z-index:1;padding:clamp(48px,8vh,90px) 20px 0;text-shadow:0 2px 18px #000}
 header h1{font-size:clamp(56px,11vw,130px);letter-spacing:.07em;color:var(--or)}
@@ -51,8 +52,17 @@ header p{font-size:clamp(22px,2.6vw,32px);font-style:italic;margin:.3em auto 0}h
 .e strong{display:block;font:700 clamp(58px,12vw,150px)/1 Cinzel,serif;color:var(--or)}
 </style>
 <section class="e"><figure><img src="vaisseau.jpg" alt="Un vaisseau aux ailes superposées quitte l'orbite d'une planète"></figure><div class="w"><strong>1 901</strong><h2>années-lumière à franchir</h2><p>Au bout du voyage, une planète presque deux fois plus large que la Terre. Un seul continent. Une pesanteur qui écrase tout, y compris l’orgueil.</p></div></section>
-<style>.k{background:#030814;padding-top:clamp(20px,4vw,50px)}.k img{width:100%;max-height:960px;object-fit:cover;-webkit-mask:linear-gradient(#0000,#000 14%,#000 80%,#0000);mask:linear-gradient(#0000,#000 14%,#000 80%,#0000)}.k .w{position:relative;margin-top:-30px;padding-bottom:40px;text-shadow:0 2px 16px #000}@media(max-width:760px){.k img{height:440px;object-position:32% 50%}.k .w{margin-top:-10px}}</style>
-<section class="k"><img src="jaius.jpg" alt="La cité de Jaïus : une immense arche creusée dans la montagne, des plateformes flottantes, des vaisseaux et un palais sous un dôme de lumière"><div class="w"><h2>La cité de Jaïus</h2><p>Une ruche de métal luisant, blottie dans un cirque de montagnes. Des plateformes suspendues, des vaisseaux par dizaines et, sur les hauteurs, le palais d’un prince.</p></div></section>
+<style>.k{background:#030814;padding-top:clamp(20px,4vw,50px)}
+.k .v{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(#0000,#000 12%,#000 84%,#0000);mask:linear-gradient(#0000,#000 12%,#000 84%,#0000)}.k .v::-webkit-scrollbar{display:none}
+.k img{width:100%;height:auto;max-width:none}.k .h{display:none}
+.k .w{position:relative;margin-top:-30px;padding-bottom:40px;text-shadow:0 2px 16px #000}
+@media(max-width:760px) and (orientation:portrait){.k .v{cursor:grab}.k .v.d{cursor:grabbing}.k img{width:auto;height:min(64svh,620px);user-select:none;-webkit-user-drag:none}.k .h{display:flex;align-items:center;justify-content:center;gap:12px;max-width:none;margin:0;color:var(--or);font-size:18px;font-style:italic}.k .h svg{flex:none}.k .w{margin-top:22px}}</style>
+<section class="k"><div class="v" tabindex="0" role="region" aria-label="Image de la cité de Jaïus, à faire défiler de gauche à droite"><img src="jaius.jpg" width="2560" height="1440" alt="La cité de Jaïus : une immense arche creusée dans la montagne, des plateformes flottantes, des vaisseaux et un palais sous un dôme de lumière"></div><p class="h"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M27 1l6 6-6 6M1 7h32"/></svg>Glissez pour explorer la cité</p><div class="w"><h2>La cité de Jaïus</h2><p>Une ruche de métal luisant, blottie dans un cirque de montagnes. Des plateformes suspendues, des vaisseaux par dizaines et, sur les hauteurs, le palais d’un prince.</p></div>
+<script>(function(){var v=document.querySelector('.k .v'),x=null,s=0;
+v.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&v.scrollWidth>v.clientWidth){x=e.clientX;s=v.scrollLeft;v.classList.add('d');v.setPointerCapture(e.pointerId)}});
+v.addEventListener('pointermove',function(e){if(x!==null)v.scrollLeft=s+x-e.clientX});
+['pointerup','pointercancel'].forEach(function(n){v.addEventListener(n,function(){x=null;v.classList.remove('d')})});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var t=false;v.addEventListener('pointerdown',function(){t=true});var o=new IntersectionObserver(function(a){if(a[0].isIntersecting){o.disconnect();if(v.scrollWidth>v.clientWidth&&!t){v.scrollTo({left:v.clientWidth*.45,behavior:'smooth'})}}},{threshold:.7});o.observe(v)}})();</script></section>
 <style>
 .p{background:linear-gradient(#030814,#1c1233 40%,#141a3d 75%,#0b1c38);padding:clamp(56px,8vw,110px) 0 0;overflow:hidden}
 .st{background:radial-gradient(ellipse 26% 24% at 72% 25%,#9a75ffb0,#0000),radial-gradient(ellipse 33% 27% at 33% 72%,#8d78ffa8,#0000);position:relative;aspect-ratio:76/70;max-width:980px;margin:30px auto 0;overflow:hidden}
@@ -62,7 +72,7 @@ header p{font-size:clamp(22px,2.6vw,32px);font-style:italic;margin:.3em auto 0}h
 .st p{position:absolute;margin:0;line-height:1.15}.st b{display:block;font:700 clamp(24px,4.4vw,46px)/1.05 Cinzel,serif;color:var(--or);white-space:nowrap}.st small{font-size:16px;color:#d9d2ea}
 .q{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,70px);align-items:center;margin-top:10px}
 .q img{width:100%;max-width:520px;margin:auto}.q h3{font:700 clamp(28px,4vw,44px)/1.1 Cinzel,serif;margin:0}
-@media(max-width:760px){.q{grid-template-columns:minmax(0,1fr)}.q img{max-width:360px;order:2}.st small{font-size:14px}.st p{font-size:17px}}
+@media(max-width:760px){.q{grid-template-columns:minmax(0,1fr)}.q img{max-width:360px;order:2}.st small{font-size:14px;white-space:nowrap}.st p{font-size:17px}.st p:last-child{left:69%!important}}
 </style>
 <section class="p"><div class="w"><h2>Ils nous ressemblent. Presque.</h2>
 <div class="st"><i style="top:9.1%"></i><i style="top:45.45%"></i><i style="top:56.8%"></i><img class="j" src="jayoot.webp" alt="Silhouette d'un colosse aux longues tresses, dont on ne voit que les yeux d'ambre"><img class="f" src="physostene.webp" alt="Silhouette d'une femme aux longues tresses, un bâton lumineux à la main">
